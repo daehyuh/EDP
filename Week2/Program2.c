@@ -14,18 +14,24 @@ int main(){
     float num2[5];
     
     for(int i = 0; i < 5; i++){
-        num2[i] = abs(mean - num[i]);
+        num2[i] = abs(num[i]-mean);
     }
 
     int min = 0; // 어짜피 자연수임
     int minidx = 0;
-
+    
     for(int j = 0; j < 5; j++) {
-        if (j < num2[j]){
-            j = num2[j];
+        if (j == 0){
+            min = num2[j];
+            minidx = j;
+        }
+
+        if (min > num2[j]){
+            min = num2[j];
             minidx = j;
         }
     }
+    
     printf("average = %0.1f =>", mean);
     printf("%d", num[minidx]);
     
